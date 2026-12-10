@@ -1,0 +1,28 @@
+<h1>Liste des docteurs</h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Username</th>
+            <th>Numéro de licence</th>
+            <th>Téléphone</th>
+            <th>Détails</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ d.username }}</td>
+            <td>{{ d.licence_number }}</td>
+            <td>{{ d.phone }}</td>
+            <td><a href="{% url 'doctorDetail' d.pk %}">Voir</a></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Aucun docteur trouvé.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

@@ -1,0 +1,22 @@
+<h1>Détails du docteur</h1>
+{% if doctor %}
+<table border="1">
+    <tr><th>Username</th><td>{{ doctor.username }}</td></tr>
+    <tr><th>Nom</th><td>{{ doctor.last_name }} {{ doctor.first_name }}</td></tr>
+    <tr><th>Numéro de licence</th><td>{{ doctor.licence_number }}</td></tr>
+    <tr><th>Téléphone</th><td>{{ doctor.phone }}</td></tr>
+    <tr>
+        <th>Spécialités</th>
+        <td>
+            {% for s in doctor.specialties.all %}
+                {{ s.name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                Aucune spécialité
+            {% endfor %}
+        </td>
+    </tr>
+</table>
+{% else %}
+    <p>Aucun docteur trouvé.</p>
+{% endif %}
+<p><a href="{% url 'listDoctors' %}">Retour à la liste</a></p>
