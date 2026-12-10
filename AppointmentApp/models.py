@@ -27,6 +27,8 @@ class Appointment(models.Model):
     patient = models.ForeignKey('AccountApp.Patient', on_delete=models.CASCADE, null=True, blank=True)
 
     class Meta:
+        verbose_name = 'appointment'
+        verbose_name_plural = 'appointments'
         ordering = ['appointment_date']
         constraints = [
             # un meme medecin ne peut pas avoir deux rendez-vous a la meme date
@@ -35,6 +37,10 @@ class Appointment(models.Model):
                 name='unique_doctor_appointment_date',
             ),
         ]
+
+    def __str__(self):
+        # 4.1 : libelle lisible au lieu de "Appointment object (1)"
+        return f"{self.patient} - {self.doctor} - {self.appointment_date:%d/%m/%Y %H:%M}"
 
     def clean(self):
         """appointment_date doit etre dans le futur, a la creation ou si la date change."""
